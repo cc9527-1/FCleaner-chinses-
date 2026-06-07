@@ -28,7 +28,7 @@ public partial class CleanerPageViewModel : ObservableObject
     [ObservableProperty] public partial ObservableCollection<DetailLine>               DetailLines { get; set; } = [];    // right panel: file/registry paths when a result row is open
     [ObservableProperty] public partial ScanResultLine?                                SelectedResultLine { get; set; }   // which result row is currently open in detail view
     [ObservableProperty] public partial string  SearchText { get; set; } = "";                                            // search box
-    [ObservableProperty] public partial string  StatusText { get; set; } = "Loading Winapp2.ini...";                     // status bar at the bottom
+    [ObservableProperty] public partial string  StatusText { get; set; } = "正在加载 Winapp2.ini...";                     // status bar at the bottom
     [ObservableProperty] public partial string  TotalSize     { get; set; } = "";                                        // sum of all scan results
     [ObservableProperty] public partial double  ScanProgress  { get; set; }                                               // 0–100; drives the real progress bar
     [ObservableProperty] public partial bool    IsBusy        { get; set; }                                               // locked while a scan or clean is running
@@ -62,8 +62,8 @@ public partial class CleanerPageViewModel : ObservableObject
         if (!string.IsNullOrWhiteSpace(value)) SetAllExpanded(true); //results are useless if they're all collapsed
         RefreshCategoryState();
         StatusText = Categories.Count > 0
-            ? $"Showing {CountVisibleEntries()} matching entries."
-            : "No matching entries.";
+            ? $"找到 {CountVisibleEntries()} 条匹配条目。"
+            : "未找到匹配条目。";
         OnPropertyChanged(nameof(HasSearchText));
     }
 
@@ -110,7 +110,7 @@ public partial class CleanerPageViewModel : ObservableObject
     {
         _lastPaths = [.. filePaths];
         IsBusy     = true;
-        StatusText = "Parsing databases...";
+        StatusText = "正在解析数据库...";
 
         var allEntries = new List<CleanerEntry>();
         foreach (var path in filePaths)
@@ -127,7 +127,7 @@ public partial class CleanerPageViewModel : ObservableObject
 
         RebuildVisibleCategories();
 
-        StatusText = $"Analysis ready - {_loadedEntries.Count} apps found in {allEntries.Count} entries.";
+        StatusText = $"分析就绪 - 在 {allEntries.Count} 条条目中发现 {_loadedEntries.Count} 个应用。";
         RefreshCategoryState();
         IsBusy = false;
     }
@@ -164,9 +164,9 @@ public partial class CleanerPageViewModel : ObservableObject
     {
         // Analyze only what is currently checked in the left pane.
         var selected = GetSelectedEntries();
-        if (selected.Count == 0) { StatusText = "Nothing selected."; return; }
+        if (selected.Count == 0) { StatusText = "未选择任何条目。"; return; }
 
-        BeginResultsRun("Scanning...");
+        BeginResultsRun("正在扫描...");
 
         using var cts = new CancellationTokenSource();
         _cts = cts;
@@ -188,11 +188,11 @@ public partial class CleanerPageViewModel : ObservableObject
                 ScanProgress = ++done * 100.0 / total;                                  //progress per entry
             }
             SortResultLinesBySize(descending: true);  //biggest entries first
-            StatusText = $"Scan complete — {totalFiles} files, {totalReg} registry items ({TotalSize})";
+            StatusText = $"扫描完成 — {totalFiles} 个文件, {totalReg} 个注册表项 ({TotalSize})";
         }
         catch (OperationCanceledException)
         {
-            StatusText = "Scan cancelled.";
+            StatusText = "扫描已取消。";
             TotalSize  = "";
         }
         finally
@@ -220,7 +220,7 @@ public partial class CleanerPageViewModel : ObservableObject
         IsBusy             = true;
         SelectedResultLine = null;
         ScanProgress       = 0;                                                     // reset from Analyze's 100%
-        StatusText         = "Cleaning...";
+        StatusText         = "正在清理...";
 
         using var cts = new CancellationTokenSource();
         _cts = cts;
@@ -235,13 +235,13 @@ public partial class CleanerPageViewModel : ObservableObject
 
             _lastScan.Clear();
             ResultLines.Clear();
-            ResultLines.Add(new ScanResultLine("Done", removed, 0, "", null));
+            ResultLines.Add(new ScanResultLine("完成", removed, 0, "", null));
             ClearAllEntrySizes();
 
             TotalSize  = "";
             StatusText = skippedBytes > 0
-                ? $"Finished — {ScanResult.FormatBytes(freedBytes)} freed · {ScanResult.FormatBytes(skippedBytes)} skipped (files in use)"
-                : $"Finished — {removed} items removed · {ScanResult.FormatBytes(freedBytes)} freed.";
+                ? $"清理完成 — 释放 {ScanResult.FormatBytes(freedBytes)} · 跳过 {ScanResult.FormatBytes(skippedBytes)}（文件正在使用中）"
+                : $"清理完成 — 已清理 {removed} 项 · 释放 {ScanResult.FormatBytes(freedBytes)}。";
         }
         catch (OperationCanceledException)
         {
@@ -249,8 +249,8 @@ public partial class CleanerPageViewModel : ObservableObject
             //just leaving the remaining results in the list so the user can see what was not cleaned yet
             UpdateTotalsFromLastScan();
             StatusText = freedBytes > 0
-                ? $"Clean cancelled — {ScanResult.FormatBytes(freedBytes)} freed so far."
-                : "Clean cancelled.";
+                ? $"清理已取消 — 已释放 {ScanResult.FormatBytes(freedBytes)}。"
+                : "清理已取消。";
         }
         finally
         {
@@ -325,12 +325,12 @@ public partial class CleanerPageViewModel : ObservableObject
             var result = await AnalyzeEntryInternalAsync(entryVm.Entry,
                 new Progress<string>(msg => StatusText = msg), keepDetailSelection: true, cts.Token);
 
-            StatusText = $"{entryVm.Name}: {result.FilesToDelete.Count} files, {result.RegistryToDelete.Count} registry items";
+            StatusText = $"{entryVm.Name}: {result.FilesToDelete.Count} 个文件, {result.RegistryToDelete.Count} 个注册表项";
             UpdateTotalsFromLastScan();
         }
         catch (OperationCanceledException)
         {
-            StatusText = "Scan cancelled.";
+            StatusText = "扫描已取消。";
         }
         finally
         {
@@ -356,7 +356,7 @@ public partial class CleanerPageViewModel : ObservableObject
 
             if (result.FilesToDelete.Count == 0 && result.RegistryToDelete.Count == 0)
             {
-                StatusText = $"{entryVm.Name}: nothing to clean.";
+                StatusText = $"{entryVm.Name}: 无内容可清理。";
                 return;
             }
 
@@ -365,12 +365,12 @@ public partial class CleanerPageViewModel : ObservableObject
             entryVm.SizeText = "";
 
             UpdateTotalsFromLastScan();
-            StatusText = $"{entryVm.Name}: {removed} items removed · {ScanResult.FormatBytes(freedBytes)} freed.";
+            StatusText = $"{entryVm.Name}: 已清理 {removed} 项 · 释放 {ScanResult.FormatBytes(freedBytes)}。";
         }
         catch (OperationCanceledException)
         {
             UpdateTotalsFromLastScan();
-            StatusText = "Clean cancelled.";
+            StatusText = "清理已取消。";
         }
         finally
         {
@@ -386,7 +386,7 @@ public partial class CleanerPageViewModel : ObservableObject
     {
         if (IsBusy) return;
 
-        BeginResultsRun($"Scanning {categoryVm.Name}...");
+        BeginResultsRun($"正在扫描 {categoryVm.Name}...");
 
         using var cts = new CancellationTokenSource();
         _cts = cts;
@@ -405,11 +405,11 @@ public partial class CleanerPageViewModel : ObservableObject
             }
 
             UpdateTotalsFromLastScan();
-            StatusText = $"{categoryVm.Name} scanned — {selected.Count} entries.";
+            StatusText = $"{categoryVm.Name} 扫描完成 — {selected.Count} 条条目。";
         }
         catch (OperationCanceledException)
         {
-            StatusText = "Scan cancelled.";
+            StatusText = "扫描已取消。";
         }
         finally
         {
@@ -425,7 +425,7 @@ public partial class CleanerPageViewModel : ObservableObject
 
         IsBusy             = true;
         SelectedResultLine = null;
-        StatusText         = $"Cleaning {categoryVm.Name}...";
+        StatusText         = $"正在清理 {categoryVm.Name}...";
         var progress       = new Progress<string>(msg => StatusText = msg);
 
         var selected = categoryVm.Entries.Where(e => e.IsSelected).ToList();
@@ -436,7 +436,7 @@ public partial class CleanerPageViewModel : ObservableObject
         var (removed, freedBytes) = await CleanResultsAsync(results, progress);
 
         UpdateTotalsFromLastScan();
-        StatusText = $"{categoryVm.Name}: {removed} items removed · {ScanResult.FormatBytes(freedBytes)} freed.";
+        StatusText = $"{categoryVm.Name}: 已清理 {removed} 项 · 释放 {ScanResult.FormatBytes(freedBytes)}。";
         IsBusy     = false;
     }
 
@@ -590,7 +590,7 @@ public partial class CleanerPageViewModel : ObservableObject
         var existing = _lastScan.FirstOrDefault(r => r.Entry == entryVm.Entry);
         if (existing is not null) return existing;
 
-        StatusText = $"Scanning {entryVm.Name}...";
+        StatusText = $"正在扫描 {entryVm.Name}...";
         return await AnalyzeEntryInternalAsync(entryVm.Entry, progress, keepDetailSelection: false);
     }
 
@@ -658,8 +658,8 @@ public partial class CleanerPageViewModel : ObservableObject
 
         // The detail panel is just a flattened "header + rows" list.
         // Boring? Yeah, easy to render and reason about? Also yes
-        AddDetailGroup("Files",    result.FilesToDelete);
-        AddDetailGroup("Registry", result.RegistryToDelete.Select(r => r.ToString()));
+        AddDetailGroup("文件",    result.FilesToDelete);
+        AddDetailGroup("注册表", result.RegistryToDelete.Select(r => r.ToString()));
     }
 
     // The detail panel is just header rows plus plain text rows.
@@ -735,22 +735,22 @@ public partial class CleanerPageViewModel : ObservableObject
 
 public record ScanResultLine(string AppName, int FileCount, int RegCount, string Size, ScanResult? Result = null)
 {
-    // "3988 files | 2 registry"
+    // "3988 个文件 | 2 个注册表"
     public string CountSummary
     {
         get
         {
             var parts = new List<string>();
-            if (FileCount > 0) parts.Add($"{FileCount} files");
-            if (RegCount  > 0) parts.Add($"{RegCount} registry");
+            if (FileCount > 0) parts.Add($"{FileCount} 个文件");
+            if (RegCount  > 0) parts.Add($"{RegCount} 个注册表");
             return string.Join(" · ", parts);
         }
     }
 
     // Compact single-line used in the detail panel header
     public string Summary => FileCount > 0 || RegCount > 0
-        ? $"{FileCount} file(s), {RegCount} registry item(s)  {Size}"
-        : "Cleaning complete.";
+        ? $"{FileCount} 个文件, {RegCount} 个注册表项  {Size}"
+        : "清理完成。";
 }
 
 public record DetailLine(string Text, bool IsHeader)

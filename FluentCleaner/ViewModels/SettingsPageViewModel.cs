@@ -85,7 +85,7 @@ public partial class SettingsPageViewModel : ObservableObject
         AppSettings.Instance.EnableWinapp3 = value;
         AppSettings.Instance.Save();
         StatusText = value && !File.Exists(Winapp3LocalPath)
-            ? "Winapp3 not downloaded yet — click Download."
+            ? "Winapp3 尚未下载 — 请点击下载。"
             : "";
         RefreshFileInfo();
     }
@@ -96,7 +96,7 @@ public partial class SettingsPageViewModel : ObservableObject
         AppSettings.Instance.EnableWinappx = value;
         AppSettings.Instance.Save();
         StatusText = value && !File.Exists(WinappxLocalPath)
-            ? "Winappx not downloaded yet — click Download."
+            ? "Winappx 尚未下载 — 请点击下载。"
             : "";
         RefreshFileInfo();
     }
@@ -149,12 +149,12 @@ public partial class SettingsPageViewModel : ObservableObject
 
         if (history.Count == 0)
         {
-            HistorySummary = "no runs recorded yet";
+            HistorySummary = "暂无清理记录";
             return;
         }
 
         var totalFreed = history.Sum(e => e.BytesFreed);
-        HistorySummary = $"{history.Count} runs · {ScanResult.FormatBytes(totalFreed)} total freed";
+        HistorySummary = $"{history.Count} 次清理 · 共释放 {ScanResult.FormatBytes(totalFreed)}";
 
         var maxBytes  = history.Max(e => e.BytesFreed);
         const int w   = 20;
@@ -166,7 +166,7 @@ public partial class SettingsPageViewModel : ObservableObject
                 Date:   e.Date.ToString("dd.MM.yyyy  HH:mm"),
                 Amount: ScanResult.FormatBytes(e.BytesFreed),
                 Bar:    new string('█', filled) + new string('░', w - filled),
-                Items:  $"{e.ItemsRemoved} items"
+                Items:  $"{e.ItemsRemoved} 项"
             ));
         }
     }
@@ -213,12 +213,12 @@ public partial class SettingsPageViewModel : ObservableObject
             StatusText = "";
             return;
         }
-        if (!File.Exists(path)) { StatusText = $"File not found: {path}"; return; }
+        if (!File.Exists(path)) { StatusText = $"文件未找到: {path}"; return; }
 
         AppSettings.Instance.CustomWinapp2Path = path;
         AppSettings.Instance.Save();
         IsCustomSource = true;
-        StatusText = "Custom path saved.";
+        StatusText = "自定义路径已保存。";
         RefreshFileInfo();
     }
 
@@ -265,16 +265,16 @@ public partial class SettingsPageViewModel : ObservableObject
     private async Task DownloadFileAsync(string url, string destination, string label)
     {
         IsBusy = true;
-        StatusText = $"Downloading {label}…";
+        StatusText = $"正在下载 {label}…";
         try
         {
             using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
             var content = await http.GetStringAsync(url);
             await File.WriteAllTextAsync(destination, content);
-            StatusText      = $"{label} downloaded — {content.Length / 1024} KB";
+            StatusText      = $"{label} 已下载 — {content.Length / 1024} KB";
             RestartRequired = true;
         }
-        catch (Exception ex) { StatusText = $"Download failed: {ex.Message}"; }
+        catch (Exception ex) { StatusText = $"下载失败: {ex.Message}"; }
         finally              { IsBusy = false; }
     }
 
@@ -291,10 +291,10 @@ public partial class SettingsPageViewModel : ObservableObject
     {
         try
         {
-            if (!File.Exists(path)) return "Not downloaded";
+            if (!File.Exists(path)) return "未下载";
             var fi    = new FileInfo(path);
             var lines = File.ReadLines(path).Count(l => l.StartsWith('[') && !l.StartsWith("[Winapp2"));
-            return $"{lines} entries  •  {fi.Length / 1024} KB  •  {fi.LastWriteTime:yyyy-MM-dd}";
+            return $"{lines} 条条目  •  {fi.Length / 1024} KB  •  {fi.LastWriteTime:yyyy-MM-dd}";
         }
         catch { return ""; }
     }

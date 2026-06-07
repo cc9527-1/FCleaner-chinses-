@@ -40,10 +40,10 @@ public partial class CliViewModel : ObservableObject
         var (dbs, entries) = await _cleaner.InitAsync();
         await _appx.InitAsync();   // pre-load Winappx.ini so appx autocomplete works immediately
 
-        Output.Add("FluentCleaner Terminal online.");
-        Output.Add($"Databases: {dbs} active - {entries} detected entries");
+        Output.Add("FluentCleaner 终端已就绪。");
+        Output.Add($"数据库: {dbs} 个活跃 - {entries} 条检测到的条目");
         Output.Add(string.Join(", ", new[] { HeaderSpec.WindowsVersion, HeaderSpec.CpuName, HeaderSpec.RamLabel }.Where(s => !string.IsNullOrEmpty(s))));
-        Output.Add("Type 'help' for commands.");
+        Output.Add("输入 'help' 查看命令。");
         IsBusy = false;
     }
 
@@ -132,7 +132,7 @@ public partial class CliViewModel : ObservableObject
             case "clear":      Output.Clear();                                                   break;
             case "help":       RunHelp();                                                        break;
             default:
-                Output.Add($"  Unknown command '{verb}'. Type 'help'.");
+                Output.Add($"  未知命令 '{verb}'。输入 'help'。");
                 break;
         }
     }
@@ -142,7 +142,7 @@ public partial class CliViewModel : ObservableObject
     private void RunDrives()
     {
         var drives = DriveInfo.GetDrives().Where(d => d.IsReady).ToList();
-        if (drives.Count == 0) { Output.Add("  No drives found."); return; }
+        if (drives.Count == 0) { Output.Add("  未找到驱动器。"); return; }
 
         foreach (var d in drives)
         {
@@ -166,14 +166,14 @@ public partial class CliViewModel : ObservableObject
 
         if (theme == "unknown")
         {
-            Output.Add("  Usage: theme dark | light | system");
+            Output.Add("  用法: theme dark | light | system");
             return;
         }
 
         AppSettings.Instance.Theme = theme;
         AppSettings.Instance.Save();
         (Application.Current as App)?.ApplyTheme(theme);
-        Output.Add($"  Theme set to '{arg}'.");
+        Output.Add($"  主题已设置为 '{arg}'。");
     }
 
     // Hidden/experimental visual feature. This intentionally lives in Terminal
@@ -189,49 +189,49 @@ public partial class CliViewModel : ObservableObject
 
         if (value == "")
         {
-            Output.Add("  Usage: backdrop mica | acrylic");
+            Output.Add("  用法: backdrop mica | acrylic");
             return;
         }
 
         AppSettings.Instance.Backdrop = value;
         AppSettings.Instance.Save();
         (Application.Current as App)?.ApplyBackdrop(value);
-        Output.Add($"  Backdrop set to '{value}'.");
+        Output.Add($"  背景效果已设置为 '{value}'。");
     }
 
     private void RunHelp()
     {
         foreach (var line in """
-              Core
-                analyze <entry>            scan a single entry
-                analyze selected           scan your Cleaner page selection
-                analyze all                scan every installed entry
-                analyze category <name>    scan a whole category
-                scan                       alias for analyze
-                clean <entry>              scan and clean a single entry
-                clean selected             clean your Cleaner page selection
-                clean all                  clean every installed entry
-                clean category <name>      clean a whole category
-                list [filter]              list entries
-                categories                 list categories
+              核心
+                analyze <entry>            扫描单个条目
+                analyze selected           扫描清洁页面的选定条目
+                analyze all                扫描所有已安装条目
+                analyze category <name>    扫描整个类别
+                scan                       analyze 的别名
+                clean <entry>              扫描并清理单个条目
+                clean selected             清理清洁页面的选定条目
+                clean all                  清理所有已安装条目
+                clean category <name>      清理整个类别
+                list [filter]              列出条目
+                categories                 列出类别
 
-              Debloat
-                appx list                  list all installed AppX packages
-                appx scan                  list bloatware from Winappx.ini only
-                appx remove <name>         remove a specific package
-                appx remove all            remove all detected bloatware
+              去臃肿
+                appx list                  列出所有已安装的 AppX 包
+                appx scan                  仅列出 Winappx.ini 中的臃肿软件
+                appx remove <name>         移除特定包
+                appx remove all            移除所有检测到的臃肿软件
 
-              Appearance
-                theme dark|light|system    change app theme
+              外观
+                theme dark|light|system    更改应用主题
 
-              Experimental / hidden flags
-                These terminal-only flags have no Settings UI and may change or disappear.
-                backdrop mica|acrylic      switch window backdrop effect
+              实验性 / 隐藏功能
+                这些终端专属功能没有设置界面，可能会更改或消失。
+                backdrop mica|acrylic      切换窗口背景效果
 
-              Other
-                drives                     show disk usage for all drives
-                version                    show app version
-                clear                      clear output
+              其他
+                drives                     显示所有驱动器的磁盘使用情况
+                version                    显示应用版本
+                clear                      清除输出
             """.Split('\n'))
             Output.Add(line.TrimEnd());
     }

@@ -2,8 +2,8 @@
     x:Class="FluentCleaner.Views.NewCleanerDialog"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    PrimaryButtonText="Save"
-    CloseButtonText="Cancel"
+    PrimaryButtonText="保存"
+    CloseButtonText="取消"
     DefaultButton="Primary"
     CornerRadius="8">
 
@@ -11,12 +11,12 @@
 
         <!-- Type picker -->
         <StackPanel Orientation="Horizontal" Spacing="4" Margin="0,0,0,4">
-            <ToggleButton x:Name="btnIni" Content="Winapp2 entry (.ini)"    IsChecked="True" Click="TypeBtn_Click" />
-            <ToggleButton x:Name="btnPs1" Content="PowerShell script (.ps1)"               Click="TypeBtn_Click" />
+            <ToggleButton x:Name="btnIni" Content="Winapp2 条目 (.ini)"    IsChecked="True" Click="TypeBtn_Click" />
+            <ToggleButton x:Name="btnPs1" Content="PowerShell 脚本 (.ps1)"               Click="TypeBtn_Click" />
         </StackPanel>
 
-        <!-- Name -->
-        <TextBox x:Name="nameBox" Header="Name" PlaceholderText="My Cleaner" Margin="0,0,0,4" />
+        <!-- 名称 -->
+        <TextBox x:Name="nameBox" Header="名称" PlaceholderText="我的清洁器" Margin="0,0,0,4" />
 
         <!-- AI generate row (hidden when no API key is configured) -->
         <Grid x:Name="aiRow" Margin="0,0,0,4">
@@ -25,9 +25,9 @@
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <TextBox x:Name="promptBox"
-                     PlaceholderText="Generate with AI - describe what to clean (results may vary)"
+                     PlaceholderText="用 AI 生成 — 描述要清理什么（结果可能有差异）"
                      Margin="0,0,6,0" />
-            <Button x:Name="generateBtn" Grid.Column="1" Content="Generate" Click="GenerateBtn_Click" />
+            <Button x:Name="generateBtn" Grid.Column="1" Content="生成" Click="GenerateBtn_Click" />
         </Grid>
 
         <!-- Content header: label left, Load template right -->
@@ -36,9 +36,9 @@
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <TextBlock Text="Content" VerticalAlignment="Center"
+            <TextBlock Text="内容" VerticalAlignment="Center"
                        Style="{StaticResource BodyStrongTextBlockStyle}" />
-            <HyperlinkButton Grid.Column="1" Content="Load template"
+            <HyperlinkButton Grid.Column="1" Content="加载模板"
                              Padding="0" Click="TemplateBtn_Click" />
         </Grid>
 

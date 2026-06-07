@@ -26,20 +26,20 @@
                      IsOpen="True"
                      IsClosable="True"
                      Severity="Warning"
-                     Title="FluentCleaner is going open source."
-                     Message="Put a lot of work into this — if it helps you and you feel like saying thanks, a donation would really mean a lot. ♥">
+                     Title="FluentCleaner 已开源！"
+                     Message="我为这个项目付出了很多心血——如果它对你有帮助，你愿意说声谢谢的话，捐款对我来说意义重大。♥">
                 <InfoBar.Content>
                     <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,8">
                         <DropDownButton Style="{StaticResource AccentButtonStyle}"
-                                        Content="Support the project">
+                                        Content="支持项目">
                             <DropDownButton.Flyout>
                                 <MenuFlyout Placement="Bottom">
-                                    <MenuFlyoutItem Text="Donate via PayPal" Click="Link_Donate" />
-                                    <MenuFlyoutItem Text="Donate via Ko-fi"  Click="Link_KoFi" />
+                                    <MenuFlyoutItem Text="通过 PayPal 捐赠" Click="Link_Donate" />
+                                    <MenuFlyoutItem Text="通过 Ko-fi 捐赠"  Click="Link_KoFi" />
                                 </MenuFlyout>
                             </DropDownButton.Flyout>
                         </DropDownButton>
-                        <Button Content="Maybe later"
+                        <Button Content="稍后再说"
                                 Click="DonationBanner_Dismiss" />
                     </StackPanel>
                 </InfoBar.Content>
@@ -49,11 +49,11 @@
     <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="32,26,32,32" Spacing="22" HorizontalAlignment="Stretch">
 
-            <TextBlock Text="Settings" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock Text="设置" Style="{StaticResource TitleTextBlockStyle}" />
 
-            <!-- Appearance -->
+            <!-- 外观 -->
             <StackPanel Spacing="10">
-                <TextBlock Text="Appearance" FontSize="13" FontWeight="SemiBold" />
+                <TextBlock Text="外观" FontSize="13" FontWeight="SemiBold" />
 
                 <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
@@ -64,17 +64,17 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
-                        <TextBlock Text="App theme" FontWeight="SemiBold" />
-                        <TextBlock Text="Choose how FluentCleaner looks on your device."
+                        <TextBlock Text="应用主题" FontWeight="SemiBold" />
+                        <TextBlock Text="选择 FluentCleaner 在你的设备上的显示方式。"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                    Style="{StaticResource CaptionTextBlockStyle}" />
                     </StackPanel>
                     <ComboBox Grid.Column="1"
                               SelectedIndex="{x:Bind ViewModel.ThemeIndex, Mode=TwoWay}"
                               MinWidth="140" VerticalAlignment="Center">
-                        <ComboBoxItem Content="System default" />
-                        <ComboBoxItem Content="Light" />
-                        <ComboBoxItem Content="Dark" />
+                        <ComboBoxItem Content="系统默认" />
+                        <ComboBoxItem Content="浅色" />
+                        <ComboBoxItem Content="深色" />
                     </ComboBox>
                 </Grid>
             </Border>
@@ -84,8 +84,8 @@
             <StackPanel Spacing="10">
 
                 <StackPanel Spacing="2">
-                    <TextBlock Text="Database" FontSize="13" FontWeight="SemiBold" />
-                    <TextBlock Text="Choose which entry lists are loaded for scanning and cleaning."
+                    <TextBlock Text="数据库" FontSize="13" FontWeight="SemiBold" />
+                    <TextBlock Text="选择加载哪些条目列表用于扫描和清理。"
                                FontSize="12"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                 </StackPanel>
@@ -96,7 +96,7 @@
                                       IsActive="{x:Bind ViewModel.IsBusy, Mode=OneWay}"
                                       Visibility="{x:Bind ViewModel.IsBusy, Mode=OneWay,
                                           Converter={StaticResource BoolToVisibilityConverter}}" />
-                        <TextBlock Text="Downloading…" FontSize="11"
+                        <TextBlock Text="正在下载…" FontSize="11"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                    VerticalAlignment="Center"
                                    Visibility="{x:Bind ViewModel.IsBusy, Mode=OneWay,
@@ -136,7 +136,7 @@
 
                             <!-- Update button -->
                             <Button Grid.Column="2"
-                                    Content="Update"
+                                    Content="更新"
                                     Command="{x:Bind ViewModel.DownloadLatestCommand}"
                                     HorizontalAlignment="Right"
                                     Visibility="{x:Bind ViewModel.EnableWinapp2, Mode=OneWay,
@@ -175,14 +175,14 @@
                                     <TextBlock Text="Winapp3" FontWeight="SemiBold" />
                                     <Border Background="OrangeRed" CornerRadius="3"
                                             Padding="4,1" VerticalAlignment="Center">
-                                        <TextBlock Text="experimental" FontSize="10"
+                                        <TextBlock Text="实验性" FontSize="10"
                                                    Foreground="White" />
                                     </Border>
                                 </StackPanel>
                                 <TextBlock FontSize="11"
                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}">
                                     <Run Text="{x:Bind ViewModel.Winapp3Info, Mode=OneWay}" />
-                                    <Run Text="  —  more aggressive entries, use at your own risk."
+                                    <Run Text="  —  更激进的条目，请自行承担风险。"
                                          Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
                                 </TextBlock>
                             </StackPanel>
@@ -190,11 +190,11 @@
                             <!-- Download (not yet on disk) / Update (already downloaded) -->
                             <StackPanel Grid.Column="2" Orientation="Horizontal"
                                         HorizontalAlignment="Right" Spacing="6">
-                                <Button Content="Download"
+                                <Button Content="下载"
                                         Command="{x:Bind ViewModel.DownloadWinapp3Command}"
                                         Visibility="{x:Bind ViewModel.Winapp3NotAvailable, Mode=OneWay,
                                             Converter={StaticResource BoolToVisibilityConverter}}" />
-                                <Button Content="Update"
+                                <Button Content="更新"
                                         Command="{x:Bind ViewModel.DownloadWinapp3Command}"
                                         Visibility="{x:Bind ViewModel.Winapp3Available, Mode=OneWay,
                                             Converter={StaticResource BoolToVisibilityConverter}}" />
@@ -234,13 +234,13 @@
                                     <TextBlock Text="Winappx" FontWeight="SemiBold" />
                                     <Border Background="{ThemeResource SystemFillColorSuccessBrush}"
                                             CornerRadius="3" Padding="4,1" VerticalAlignment="Center">
-                                        <TextBlock Text="bloatware" FontSize="10" Foreground="White" />
+                                        <TextBlock Text="臃肿软件" FontSize="10" Foreground="White" />
                                     </Border>
                                 </StackPanel>
                                 <TextBlock FontSize="11"
                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}">
                                     <Run Text="{x:Bind ViewModel.WinappxInfo, Mode=OneWay}" />
-                                    <Run Text="  —  AppX / bloatware entries for the terminal debloater."
+                                    <Run Text="  —  用于终端去臃肿的 AppX / 预装软件条目。"
                                          Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
                                 </TextBlock>
                             </StackPanel>
@@ -248,11 +248,11 @@
                             <!-- Download (not yet on disk) / Update (already downloaded) -->
                             <StackPanel Grid.Column="2" Orientation="Horizontal"
                                         HorizontalAlignment="Right" Spacing="6">
-                                <Button Content="Download"
+                                <Button Content="下载"
                                         Command="{x:Bind ViewModel.DownloadWinappxCommand}"
                                         Visibility="{x:Bind ViewModel.WinappxNotAvailable, Mode=OneWay,
                                             Converter={StaticResource BoolToVisibilityConverter}}" />
-                                <Button Content="Update"
+                                <Button Content="更新"
                                         Command="{x:Bind ViewModel.DownloadWinappxCommand}"
                                         Visibility="{x:Bind ViewModel.WinappxAvailable, Mode=OneWay,
                                             Converter={StaticResource BoolToVisibilityConverter}}" />
@@ -305,25 +305,25 @@
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
                                 <TextBox Grid.Column="0"
-                                         PlaceholderText="Custom database path (.ini)"
+                                         PlaceholderText="自定义数据库路径 (.ini)"
                                          Text="{x:Bind ViewModel.CustomPath, Mode=TwoWay,
                                                 UpdateSourceTrigger=PropertyChanged}"
                                          FontSize="12"
                                          MinWidth="360" />
-                                <Button Grid.Column="1" Content="Browse…"
+                                <Button Grid.Column="1" Content="浏览…"
                                         Click="BrowseButton_Click" />
                             </Grid>
 
-                            <!-- Apply / Remove -->
+                            <!-- 应用 / 移除 -->
                             <StackPanel Grid.Column="2" Orientation="Horizontal"
                                         Spacing="8" VerticalAlignment="Center">
-                                <Button Content="Apply"
+                                <Button Content="应用"
                                         Style="{StaticResource AccentButtonStyle}"
                                         Command="{x:Bind ViewModel.ApplyCustomPathCommand}" />
                                 <Button Command="{x:Bind ViewModel.RemoveCustomPathCommand}"
                                         Visibility="{x:Bind ViewModel.IsCustomSource, Mode=OneWay,
                                             Converter={StaticResource BoolToVisibilityConverter}}"
-                                        ToolTipService.ToolTip="Remove custom database">
+                                        ToolTipService.ToolTip="移除自定义数据库">
                                     <FontIcon Glyph="&#xE711;" FontSize="12" />
                                 </Button>
                             </StackPanel>
@@ -334,8 +334,8 @@
                 <!-- Restart notice -->
                 <InfoBar IsOpen="{x:Bind ViewModel.RestartRequired, Mode=OneWay}"
                          IsClosable="True" Severity="Warning"
-                         Title="Restart required"
-                         Message="Please restart FluentCleaner to load the updated database." />
+                         Title="需要重启"
+                         Message="请重启 FluentCleaner 以加载更新后的数据库。" />
 
             </StackPanel>
 
@@ -349,8 +349,8 @@
                     </Grid.ColumnDefinitions>
 
                     <StackPanel Grid.Column="0" Spacing="2">
-                        <TextBlock Text="Post-clean tasks" FontSize="13" FontWeight="SemiBold" />
-                        <TextBlock Text="One command per line — runs sequentially after every clean pass."
+                        <TextBlock Text="清理后任务" FontSize="13" FontWeight="SemiBold" />
+                        <TextBlock Text="每行一条命令 — 每次清理完后按顺序执行。"
                                    FontSize="12"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                     </StackPanel>
@@ -387,8 +387,8 @@
             <!-- History -->
             <StackPanel Spacing="10">
                 <StackPanel Spacing="2">
-                    <TextBlock Text="History" FontSize="13" FontWeight="SemiBold" />
-                    <TextBlock Text="Track how much junk accumulates over time."
+                    <TextBlock Text="历史记录" FontSize="13" FontWeight="SemiBold" />
+                    <TextBlock Text="追踪垃圾文件随时间积累的情况。"
                                FontSize="12"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                 </StackPanel>
@@ -402,7 +402,7 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
-                                <TextBlock Text="Clean history" FontSize="13" />
+                                <TextBlock Text="清理记录" FontSize="13" />
                                 <TextBlock Text="{x:Bind ViewModel.HistorySummary, Mode=OneWay}"
                                            FontSize="12"
                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
@@ -449,7 +449,7 @@
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
 
-                        <Button Content="Clear history"
+                        <Button Content="清除历史记录"
                                 Command="{x:Bind ViewModel.ClearHistoryCommand}"
                                 Margin="0,12,0,4" />
                     </StackPanel>
@@ -462,27 +462,27 @@
 
                         <!-- title + AI badge -->
                         <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                            <TextBlock Text="AI explanations" FontSize="13" FontWeight="SemiBold"
+                            <TextBlock Text="AI 解释" FontSize="13" FontWeight="SemiBold"
                                        VerticalAlignment="Center" />
                             <Border Background="{ThemeResource SystemFillColorSuccessBrush}"
                                     CornerRadius="3" Padding="4,1" VerticalAlignment="Center">
-                                <TextBlock Text="opt-in" FontSize="10" Foreground="White" />
+                                <TextBlock Text="选择加入" FontSize="10" Foreground="White" />
                             </Border>
                             <Border Background="{ThemeResource AccentFillColorDefaultBrush}"
                                     CornerRadius="3" Padding="4,1" VerticalAlignment="Center">
-                                <TextBlock Text="preview" FontSize="10" Foreground="White" />
+                                <TextBlock Text="预览" FontSize="10" Foreground="White" />
                             </Border>
                         </StackPanel>
 
                         <TextBlock TextWrapping="Wrap"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                    FontSize="12">
-                            <Run>Right-click any entry on the Cleaner page → </Run>
-                            <Run FontWeight="SemiBold">Explain with AI.</Run>
-                            <Run> Powered by Groq (llama-3.3-70b) — free, no billing. Nothing is sent without your explicit action. Requires your own API key.</Run>
+                            <Run>右键点击清洁页面的任意条目 → </Run>
+                            <Run FontWeight="SemiBold">用 AI 解释。</Run>
+                            <Run> 由 Groq (llama-3.3-70b) 提供支持 — 免费，无收费。未经你明确操作不会发送任何信息。需要你自己的 API 密钥。</Run>
                         </TextBlock>
 
-                        <HyperlinkButton Content="Thoughts? Join the discussion →"
+                        <HyperlinkButton Content="有想法？加入讨论 →"
                                          NavigateUri="https://github.com/builtbybel/FluentCleaner/discussions/31"
                                          Padding="0" FontSize="12" />
                     </StackPanel>
@@ -514,15 +514,15 @@
 
                             <StackPanel Grid.Column="2" Orientation="Horizontal"
                                         Spacing="6" VerticalAlignment="Center">
-                                <Button Content="Save"
+                                <Button Content="保存"
                                         Style="{StaticResource AccentButtonStyle}"
                                         Click="ApiKeySave_Click" />
-                                <Button x:Name="btnTestKey" Content="Test"
+                                <Button x:Name="btnTestKey" Content="测试"
                                         Click="ApiKeyTest_Click" />
                             </StackPanel>
 
                             <HyperlinkButton Grid.Column="3"
-                                         Content="Get key"
+                                         Content="获取密钥"
                                          NavigateUri="https://console.groq.com/keys"
                                          VerticalAlignment="Center" />
                         </Grid>
@@ -538,7 +538,7 @@
 
                 <!-- About -->
             <StackPanel Spacing="10">
-                <TextBlock Text="About" FontSize="13" FontWeight="SemiBold" />
+                <TextBlock Text="关于" FontSize="13" FontWeight="SemiBold" />
 
             <Expander x:Name="AboutExpander"
                       HorizontalAlignment="Stretch"
@@ -569,11 +569,11 @@
                                         BorderThickness="1"
                                         CornerRadius="3" Padding="5,1"
                                         VerticalAlignment="Center">
-                                    <TextBlock Text="INSIDER" FontSize="9" FontWeight="SemiBold"
+                                    <TextBlock Text="INSIDER 内测版" FontSize="9" FontWeight="SemiBold"
                                                Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
                                 </Border>
                             </StackPanel>
-                            <TextBlock Text="© 2026 A Belim app creation"
+                            <TextBlock Text="© 2026 Belim 制作的应用"
                                        FontSize="11"
                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                         </StackPanel>
@@ -589,13 +589,13 @@
                 </Expander.Header>
 
                 <StackPanel Spacing="2" Margin="0,4,0,8">
-                    <HyperlinkButton Content="GitHub"
+                    <HyperlinkButton Content="GitHub 主页"
                                      Click="Link_GitHub"
                                      FontSize="13" />
-                    <HyperlinkButton Content="Report an issue"
+                    <HyperlinkButton Content="报告问题"
                                      Click="Link_Issues"
                                      FontSize="13" />
-                    <HyperlinkButton Content="App icon by naderi"
+                    <HyperlinkButton Content="图标设计：naderi"
                                      Click="Link_IconCredit"
                                      FontSize="13" />
                 </StackPanel>
@@ -603,7 +603,7 @@
 
             <!-- faq below About-->
             <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
-                <HyperlinkButton Content="FAQ"
+                <HyperlinkButton Content="常见问题"
                                  Click="Link_Faq"
                                  FontSize="13" />
             </StackPanel>

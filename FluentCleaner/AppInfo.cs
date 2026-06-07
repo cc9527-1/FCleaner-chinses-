@@ -18,8 +18,8 @@ public static class AppInfo
 
     //full label e.g. "26.03.01" or "26.03.01 (Insider)"
     public static string DisplayVersion =>
-        IsInsider ? $"{VersionString} (Insider)" : VersionString;
+        IsInsider ? $"{VersionString} (内测版)" : VersionString;
 
     // used as TitleBar.Subtitle; empty string hides the subtitle area
-    public static string InsiderSubtitle => IsInsider ? "Insider" : "";
+    public static string InsiderSubtitle => IsInsider ? "内测版" : "";
 }

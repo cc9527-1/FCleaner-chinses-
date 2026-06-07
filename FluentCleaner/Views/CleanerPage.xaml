@@ -33,7 +33,7 @@
                                 Converter={StaticResource BoolToVisibilityConverter}}">
                     <FontIcon Glyph="&#xE8A5;" FontSize="36"
                               Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
-                    <TextBlock Text="Winapp2.ini loads automatically at startup."
+                    <TextBlock Text="Winapp2.ini 会在启动时自动加载。"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                Style="{StaticResource CaptionTextBlockStyle}"
                                TextAlignment="Center" />
@@ -80,7 +80,7 @@
                                                     Width="26" Height="26" Padding="0"
                                                     Margin="8,0,0,0"
                                                     Opacity="0"
-                                                    ToolTipService.ToolTip="Category actions">
+                                                    ToolTipService.ToolTip="类别操作">
                                                 <Button.Resources>
                                                     <SolidColorBrush x:Key="ButtonBackground" Color="Transparent" />
                                                     <SolidColorBrush x:Key="ButtonBorderBrush" Color="Transparent" />
@@ -88,18 +88,18 @@
                                                 <FontIcon Glyph="&#xE712;" FontSize="13" />
                                                 <Button.Flyout>
                                                     <MenuFlyout Placement="Bottom">
-                                                        <MenuFlyoutItem Text="Select all"
+                                                        <MenuFlyoutItem Text="全选"
                                                                         Command="{x:Bind SelectAllCommand}" />
-                                                        <MenuFlyoutItem Text="Select none"
+                                                        <MenuFlyoutItem Text="取消全选"
                                                                         Command="{x:Bind SelectNoneCommand}" />
-                                                        <MenuFlyoutItem Text="Select defaults"
+                                                        <MenuFlyoutItem Text="选择默认"
                                                                         Command="{x:Bind SelectDefaultsCommand}" />
                                                         <MenuFlyoutSeparator />
                                                         <!-- Tag passes the CategoryViewModel to the click handler -->
-                                                        <MenuFlyoutItem Text="Analyze category"
+                                                        <MenuFlyoutItem Text="分析类别"
                                                                         Tag="{x:Bind}"
                                                                         Click="CatAnalyze_Click" />
-                                                        <MenuFlyoutItem Text="Clean category"
+                                                        <MenuFlyoutItem Text="清理类别"
                                                                         Tag="{x:Bind}"
                                                                         Click="CatClean_Click" />
                                                     </MenuFlyout>
@@ -158,17 +158,17 @@
                                                             Width="22" Height="22" Padding="0"
                                                             Margin="0,0,4,0"
                                                             Opacity="0"
-                                                            ToolTipService.ToolTip="Entry actions">
+                                                            ToolTipService.ToolTip="条目操作">
                                                         <FontIcon Glyph="&#xE712;" FontSize="10" />
                                                         <Button.Flyout>
                                                             <MenuFlyout Placement="Bottom">
-                                                                <MenuFlyoutItem Text="Analyze"
+                                                                <MenuFlyoutItem Text="分析"
                                                                                 Tag="{x:Bind}"
                                                                                 Click="EntryAnalyze_Click" />
-                                                                <MenuFlyoutItem Text="Clean"
+                                                                <MenuFlyoutItem Text="清理"
                                                                                 Tag="{x:Bind}"
                                                                                 Click="EntryClean_Click" />
-                                                              <MenuFlyoutItem Text="Explain with AI"
+                                                              <MenuFlyoutItem Text="用 AI 解释"
                                                                                 Tag="{x:Bind}"
                                                                                 Click="EntryExplain_Click" />
                                                         </MenuFlyout>
@@ -222,7 +222,7 @@
                     </Grid.ColumnDefinitions>
 
                     <TextBlock Grid.Column="0"
-                               Text="Results"
+                               Text="扫描结果"
                                Style="{StaticResource BodyStrongTextBlockStyle}"
                                VerticalAlignment="Center" />
 
@@ -250,7 +250,7 @@
                     <Button Grid.Column="0"
                             Command="{x:Bind ViewModel.ClearDetailCommand}"
                             Width="24" Height="24" Padding="0"
-                            ToolTipService.ToolTip="Back to results">
+                            ToolTipService.ToolTip="返回结果">
                         <FontIcon Glyph="&#xE72B;" FontSize="14" />
                     </Button>
 
@@ -266,7 +266,7 @@
                     <Button Grid.Column="2"
                             Command="{x:Bind ViewModel.CleanSelectedCommand}"
                             Width="28" Height="28" Padding="0"
-                            ToolTipService.ToolTip="Delete these files now">
+                            ToolTipService.ToolTip="立即删除这些文件">
                         <FontIcon Glyph="&#xE74D;" FontSize="13" />
                     </Button>
                 </Grid>
@@ -318,7 +318,7 @@
                                            FontWeight="SemiBold"
                                            TextTrimming="CharacterEllipsis" />
 
-                                <!-- "3988 files · 2 registry" -->
+                                <!-- "3988 个文件 · 2 个注册表" -->
                                 <TextBlock Grid.Row="1" Grid.Column="0"
                                            Text="{x:Bind CountSummary}"
                                            FontSize="11"
@@ -364,7 +364,7 @@
                     <ListView.ItemTemplate>
                         <DataTemplate x:DataType="vm:DetailLine">
                             <Grid Padding="12,3">
-                                <!-- Section header: "Files (3988)" or "Registry (2)" -->
+                                <!-- 文件(3988) 或 注册表(2) 节标题 -->
                                 <TextBlock Text="{x:Bind Text}"
                                            FontSize="11"
                                            FontWeight="SemiBold"
@@ -405,7 +405,7 @@
 
                     <!-- Analyze:visible when idle; morphs into Cancel once a scan/clean starts -->
                     <Button Grid.Column="0"
-                            Content="Analyze"
+                            Content="分析"
                             Command="{x:Bind ViewModel.AnalyzeCommand}"
                             Style="{StaticResource AccentButtonStyle}"
                             Visibility="{x:Bind ViewModel.IsNotBusy, Mode=OneWay,
@@ -413,19 +413,18 @@
                             MinWidth="110"
                             Height="32" />
 
-                    <!-- Cancel:same slot, only visible during an active scan or clean -->
+                    <!-- 取消：同一位置，只在分析或清理进行中显示 -->
                     <Button Grid.Column="0"
-                            Content="Cancel"
+                            Content="取消"
                             Command="{x:Bind ViewModel.CancelCommand}"
                             Visibility="{x:Bind ViewModel.IsBusy, Mode=OneWay,
                                 Converter={StaticResource BoolToVisibilityConverter}}"
                             MinWidth="110"
                             Height="32" />
 
-                    <!-- Run Cleaner:uses Click+code-behind because of the warning dialog flow.
-                         IsEnabled bound separately since Click bypasses Command.CanExecute. -->
+                    <!-- 运行清理 -->
                     <Button Grid.Column="2"
-                            Content="Run Cleaner"
+                            Content="开始清理"
                             Click="RunCleaner_Click"
                             IsEnabled="{x:Bind ViewModel.CanRunCleaner, Mode=OneWay}"
                             MinWidth="120"

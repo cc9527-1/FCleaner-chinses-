@@ -58,7 +58,7 @@ public class CliDebloatModule
             case "scan":   await ScanAsync(output, setBusy);          break;
             case "remove": await RemoveAsync(name, output, setBusy);  break;
             default:
-                output.Add("  Usage: appx list | appx scan | appx remove <name> | appx remove all");
+                output.Add("  用法: appx list | appx scan | appx remove <名称> | appx remove all");
                 break;
         }
     }
@@ -69,19 +69,19 @@ public class CliDebloatModule
     private async Task ListAllAsync(ObservableCollection<string> output, Action<bool> setBusy)
     {
         setBusy(true);
-        output.Add("  Listing all installed AppX packages...");
+        output.Add("  正在列出所有已安装的 AppX 包...");
         var names = await AppxService.GetInstalledNamesAsync();
 
         if (names.Count == 0)
         {
-            output.Add("  No packages found.");
+            output.Add("  未找到任何包。");
             setBusy(false);
             return;
         }
 
         foreach (var n in names)
             output.Add($"  {n}");
-        output.Add($"  — {names.Count} package(s) installed. Use 'appx remove <name>' to uninstall.");
+        output.Add($"  — {names.Count} 个已安装的包。使用 'appx remove <名称>' 卸载。");
         setBusy(false);
     }
 
@@ -92,19 +92,19 @@ public class CliDebloatModule
         if (entries.Count == 0) return;
 
         setBusy(true);
-        output.Add("  Scanning installed packages...");
+        output.Add("  正在扫描已安装的包...");
         var found = await AppxService.ScanInstalledAsync(entries);
 
         if (found.Count == 0)
         {
-            output.Add("  Nothing found — system looks clean.");
+            output.Add("  未发现任何内容 — 系统看起来干净。");
             setBusy(false);
             return;
         }
 
         foreach (var e in found)
             output.Add($"  {e.Name}  [{e.PackageName}]");
-        output.Add($"  — {found.Count} package(s) found. Use 'appx remove <name>' or 'appx remove all'.");
+        output.Add($"  — {found.Count} 个包已发现。使用 'appx remove <名称>' 或 'appx remove all'。");
         setBusy(false);
     }
 
@@ -113,7 +113,7 @@ public class CliDebloatModule
     {
         if (string.IsNullOrWhiteSpace(name))
         {
-            output.Add("  Usage: appx remove <name> | appx remove all");
+            output.Add("  用法: appx remove <名称> | appx remove all");
             return;
         }
 
@@ -124,9 +124,9 @@ public class CliDebloatModule
 
         if (name.Equals("all", StringComparison.OrdinalIgnoreCase))
         {
-            output.Add("  Scanning for installed packages...");
+            output.Add("  正在扫描已安装的包...");
             targets = await AppxService.ScanInstalledAsync(entries);
-            if (targets.Count == 0) { output.Add("  Nothing to remove."); return; }
+            if (targets.Count == 0) { output.Add("  无内容可移除。"); return; }
         }
         else
         {
@@ -146,16 +146,16 @@ public class CliDebloatModule
         foreach (var e in targets)
         {
             if (e.Warning is not null) output.Add($"  [!] {e.Warning}");
-            output.Add($"  Removing {e.Name}...");
+            output.Add($"  正在移除 {e.Name}...");
 
             var ok = await AppxService.RemoveAsync(e);
-            if (ok) { output.Add($"  OK  {e.Name} removed."); removed++; }
-            else    output.Add($"  ERR {e.Name} — failed (may not be installed or requires elevation).");
+            if (ok) { output.Add($"  OK  {e.Name} 已移除。"); removed++; }
+            else    output.Add($"  错误 {e.Name} — 失败（可能未安装或需要管理员权限）。");
         }
 
         output.Add(removed > 0
-            ? $"  Done — {removed} package(s) removed."
-            : "  Nothing was removed.");
+            ? $"  完成 — 已移除 {removed} 个包。"
+            : "  未移除任何内容。");
         setBusy(false);
     }
 
@@ -169,13 +169,13 @@ public class CliDebloatModule
         if (!AppSettings.Instance.EnableWinappx)
         {
             _entries = null;   // drop cache so re-enable picks up a fresh load
-            output.Add("  Winappx database is disabled — enable it in Settings.");
+            output.Add("  Winappx 数据库已禁用 — 请在设置中启用。");
             return [];
         }
         if (_entries is not null) return _entries;
         if (!File.Exists(WinappxPath))
         {
-            output.Add("  Winappx.ini not found — download it in Settings.");
+            output.Add("  未找到 Winappx.ini — 请在设置中下载。");
             return [];
         }
         _entries = await AppxService.ParseDatabaseAsync(WinappxPath);

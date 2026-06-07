@@ -31,9 +31,9 @@ public class CliExtensionsModule
     public void List(ObservableCollection<string> output)
     {
         var names = ToolNames;
-        if (names.Count == 0) { output.Add("  No tools found (Extensions folder missing)."); return; }
+        if (names.Count == 0) { output.Add("  未找到工具（缺少 Extensions 文件夹）。"); return; }
         foreach (var n in names) output.Add($"  {n}");
-        output.Add($"  — {names.Count} tools.");
+        output.Add($"  — {names.Count} 个工具。");
     }
 
     // Runs a .ps1 from Extensions\ and streams its stdout to output.
@@ -42,7 +42,7 @@ public class CliExtensionsModule
     // Progress<T> captures the UI sync context so callbacks land on the right thread.
     public async Task RunAsync(string arg, ObservableCollection<string> output, Action<bool> setBusy)
     {
-        if (!Directory.Exists(ExtensionsDir)) { output.Add("  Extensions folder not found."); return; }
+        if (!Directory.Exists(ExtensionsDir)) { output.Add("  未找到 Extensions 文件夹。"); return; }
 
         // Tool names can contain spaces ("Power Actions"), so match the longest script name
         // that arg starts with, then treat the remainder as the option argument.
@@ -56,7 +56,7 @@ public class CliExtensionsModule
             ?? allScripts.FirstOrDefault(f => Path.GetFileNameWithoutExtension(f)!
                 .Contains(arg.Split(' ')[0], StringComparison.OrdinalIgnoreCase));
 
-        if (script is null) { output.Add($"  Tool '{arg}' not found. Type 'tools' to list available."); return; }
+        if (script is null) { output.Add($"  未找到工具 '{arg}'。输入 'tools' 查看可用工具。"); return; }
 
         var toolLen   = Path.GetFileNameWithoutExtension(script)!.Length;
         var optionArg = arg.Length > toolLen ? arg[(toolLen + 1)..].Trim() : null;
@@ -66,7 +66,7 @@ public class CliExtensionsModule
         var options = ReadScriptOptions(script);
         if (optionArg is null && options.Count > 0)
         {
-            output.Add($"  '{Path.GetFileNameWithoutExtension(script)}' requires an option:");
+            output.Add($"  '{Path.GetFileNameWithoutExtension(script)}' 需要一个选项：");
             foreach (var o in options) output.Add($"    run {Path.GetFileNameWithoutExtension(script)} {o}");
             return;
         }
@@ -75,7 +75,7 @@ public class CliExtensionsModule
         var display = optionArg is not null
             ? $"{Path.GetFileNameWithoutExtension(script)} ({optionArg})"
             : Path.GetFileNameWithoutExtension(script);
-        output.Add($"  Running {display}...");
+        output.Add($"  正在运行 {display}...");
 
         var extra    = optionArg is not null ? $" \"{optionArg.Replace("\"", "\\\"")}\"" : "";
         var progress = new Progress<string>(line => output.Add("  " + line));
@@ -98,7 +98,7 @@ public class CliExtensionsModule
             p.WaitForExit();
         });
 
-        output.Add("  Done.");
+        output.Add("  完成。");
         setBusy(false);
     }
 

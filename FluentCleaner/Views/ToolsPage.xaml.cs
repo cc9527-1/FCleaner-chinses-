@@ -82,7 +82,7 @@ public sealed partial class ToolsPage : Page, ISearchablePage
         _allTools.AddRange(loaded);
         ApplyFilterAndSearch();
 
-        lblStatus.Text = _allTools.Count == 1 ? "1 extension loaded." : $"{_allTools.Count} extensions loaded.";
+        lblStatus.Text = _allTools.Count == 1 ? "已加载 1 个扩展。" : $"已加载 {_allTools.Count} 个扩展。";
 
         if (_visibleTools.Count > 0)
             listTools.SelectedIndex = 0;
