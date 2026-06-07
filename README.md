@@ -1,3 +1,53 @@
+# FluentCleaner 简体中文汉化版
+
+> **⚠️ 重要声明：** 本项目仅为 [FluentCleaner](https://github.com/BuiltByBel/FluentCleaner) 的简体中文汉化版本，**完全尊重原开发者 [@BuiltByBel](https://github.com/BuiltByBel) 的所有权利和劳动成果**。本人仅对 UI 界面和提示文本进行了中文本地化翻译，**未对任何功能逻辑、算法、架构做任何修改**。所有功能、设计、代码的最终著作权均归原作者所有。
+
+---
+
+## 🔗 原项目链接
+
+- **原作者 GitHub：** [https://github.com/BuiltByBel](https://github.com/BuiltByBel)
+- **原项目地址：** [https://github.com/BuiltByBel/FluentCleaner](https://github.com/BuiltByBel/FluentCleaner)
+- **原项目许可：** MIT License
+
+## ❤️ 致谢原开发者
+
+FluentCleaner 是一个优秀的现代 Windows 系统清洁工具，感谢 [@BuiltByBel](https://github.com/BuiltByBel) 的辛勤开发与开源分享。**如果你喜欢这个工具，请前往原项目点 Star 支持原作者！**
+
+> 本汉化版仅做翻译工作，一切功能、设计理念、技术实现均为原作者的成果。
+
+---
+
+## ✅ 汉化内容
+
+- 所有 XAML 界面文本（按钮、标签、菜单、工具提示）
+- C# ViewModel 状态消息（扫描/清理进度提示）
+- CLI 终端帮助文本和命令输出
+- 设置页面全部字段
+- 关于页面、捐赠提示等
+
+## 📦 下载
+
+前往 [Releases](https://github.com/cc9527-1/FCleaner-chinses-/releases) 下载便携版 ZIP，解压即用。
+
+> 建议同时关注原作者的更新，汉化版可能落后于原版。
+
+## 🛠 自行编译
+
+```bash
+git clone https://github.com/cc9527-1/FCleaner-chinses-.git
+cd FCleaner-chinses-/FluentCleaner
+dotnet build -c Release
+```
+
+需要 .NET 10 SDK + Windows 10 SDK 19041+。
+
+---
+
+**以下为原项目 README 内容：**
+
+---
+
 # FluentCleaner
 ### modern, transparent, no spyware, no scareware, no dark patterns, no upsell garbage, no fake registry magic
 
@@ -20,7 +70,7 @@ the UI is built in WinUI3 you know, Microsofts "beautiful but slow" framework, e
 
 companies today dont really compete on making things better. they compete on who can add more noise without breaking everything completely. and somewhere along the way, "good tools" just turned into "things people remember fondly"
 
-CCleaner used to be great. now it’s mostly a warning.
+CCleaner used to be great. now it's mostly a warning.
 
 anyway, im not trying to fix the indutry. just wanted something that doesnt suck. i'll probably get bored, or it'll evolve into something else, and we end up back at square one like always.
 
@@ -55,8 +105,6 @@ FluentCleaner just gives you more control over what exactly gets cleaned
 
 </details>
 
-</details>
-
 <details>
 <summary>what even is winapp2.ini?</summary>
 
@@ -75,8 +123,6 @@ every entry is specific, inspectable, and auditable. that's the whole point.
 winapp2.ini comes in different variants depending on which tool you're using.
 FluentCleaner uses the original CCleaner flavor, the same one that powered
 the tool back when it was still worth using
-
-</details>
 
 </details>
 
@@ -241,7 +287,6 @@ if you actually need to clean up after a broken uninstaller;[autoruns](https://l
 
 </details>
 
-
 <details>
 <summary>general philosophy</summary>
 
@@ -250,4 +295,4 @@ FluentCleaner targets things that are unambiguously junk;cache files, temp data,
 fewer features. honest features.
 
 </details>
-
+</details>
